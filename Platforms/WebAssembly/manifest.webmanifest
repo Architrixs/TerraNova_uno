@@ -1,0 +1,10 @@
+{
+  "background_color": "#ffffff",
+  "description": "TerraNova",
+  "display": "standalone",
+  "name": "TerraNova",
+  "short_name": "TerraNova",
+  "start_url": "/index.html",
+  "theme_color": "#ffffff",
+  "scope": "/"
+}

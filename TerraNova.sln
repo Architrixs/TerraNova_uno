@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TerraNova", "TerraNova.csproj", "{DF74F752-A144-BAEE-514C-3B3337DE4407}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DF74F752-A144-BAEE-514C-3B3337DE4407}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DF74F752-A144-BAEE-514C-3B3337DE4407}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DF74F752-A144-BAEE-514C-3B3337DE4407}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DF74F752-A144-BAEE-514C-3B3337DE4407}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {492E6B22-B2DD-408D-8B44-A0A86F191E81}
+	EndGlobalSection
+EndGlobal

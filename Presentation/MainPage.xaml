@@ -1,0 +1,267 @@
+<Page
+    x:Class="TerraNova.Presentation.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:TerraNova.Presentation"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="Black"
+    NavigationCacheMode="Required">
+
+    <Page.Resources>
+        <local:BooleanToFavoriteIconConverter x:Key="FavoriteIconConverter"/>
+    </Page.Resources>
+    
+    <Grid>
+        <!-- Main FlipView with Hero Images -->
+        <FlipView x:Name="MainFlipView" 
+                  ItemsSource="{Binding FilteredTravelItems}"
+                  UseTouchAnimationsForAllNavigation="True">
+            <FlipView.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <!-- Hero Image -->
+                        <Image x:Name="HeroImage" 
+                               Source="{Binding ImageUrl}"
+                               Stretch="UniformToFill"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+
+                        <!-- Color Tint Overlay -->
+                        <Rectangle Fill="{Binding ColorTint}" Opacity="0.08"/>
+
+                        <!-- Dramatic Gradient Overlay -->
+                        <Grid VerticalAlignment="Bottom" Height="700">
+                            <Grid.Background>
+                                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                                    <GradientStop Color="#00000000" Offset="0"/>
+                                    <GradientStop Color="#CC000000" Offset="0.5"/>
+                                    <GradientStop Color="#FF000000" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Grid.Background>
+                        </Grid>
+
+                        <!-- Editorial Layout Container -->
+                        <Grid VerticalAlignment="Bottom" Margin="24,0,24,40">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <!-- Row 0: Meta Data (Monospace) -->
+                            <StackPanel Orientation="Horizontal" Spacing="12" Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,8">
+                                <Border BorderBrush="{Binding ColorTint}" BorderThickness="1" CornerRadius="0" Padding="8,2">
+                                    <TextBlock Text="{Binding Category}"
+                                               Foreground="{Binding ColorTint}"
+                                               FontSize="12"
+                                               FontFamily="Courier New"
+                                               CharacterSpacing="100"/>
+                                </Border>
+                                <TextBlock Text="{Binding Country}"
+                                           Foreground="#AAAAAA"
+                                           FontSize="14"
+                                           FontFamily="Courier New"
+                                           FontWeight="Bold"
+                                           CharacterSpacing="300"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+
+                            <!-- Row 1: Title (Serif/Editorial) -->
+                            <TextBlock Text="{Binding Title}"
+                                       Grid.Row="1" Grid.ColumnSpan="2"
+                                       Foreground="White"
+                                       FontSize="64"
+                                       FontFamily="Georgia"
+                                       FontStyle="Italic"
+                                       FontWeight="Light"
+                                       TextWrapping="Wrap"
+                                       LineHeight="60"
+                                       Margin="-4,0,0,12"/>
+
+                            <!-- Row 2: Description & Social (Left Column) -->
+                            <StackPanel Grid.Row="2" Grid.Column="0" Spacing="16" Margin="0,0,20,0">
+                                <TextBlock Text="{Binding Description}"
+                                           Foreground="#E0E0E0"
+                                           FontSize="18"
+                                           FontFamily="Segoe UI"
+                                           FontWeight="Light"
+                                           TextWrapping="Wrap"
+                                           Opacity="0.9"
+                                           LineHeight="26"/>
+                                
+                                <!-- Social Proof (Minimalist) -->
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <StackPanel Orientation="Horizontal" Spacing="-8">
+                                        <Border Width="28" Height="28" CornerRadius="14" BorderBrush="#111" BorderThickness="2">
+                                            <Border.Background>
+                                              <ImageBrush ImageSource="{Binding VisitorAvatars[0]}"/>
+                                            </Border.Background>
+                                        </Border>
+                                        <Border Width="28" Height="28" CornerRadius="14" BorderBrush="#111" BorderThickness="2">
+                                            <Border.Background>
+                                              <ImageBrush ImageSource="{Binding VisitorAvatars[1]}"/>
+                                            </Border.Background>
+                                        </Border>
+                                        <Border Width="28" Height="28" CornerRadius="14" BorderBrush="#111" BorderThickness="2">
+                                            <Border.Background>
+                                              <ImageBrush ImageSource="{Binding VisitorAvatars[2]}"/>
+                                            </Border.Background>
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock VerticalAlignment="Center" Foreground="#888" FontSize="12" FontFamily="Courier New">
+                                        <Run Text="★"/>
+                                        <Run Text="{Binding Rating}"/>
+                                        <Run Text=" ("/>
+                                        <Run Text="{Binding ReviewCount}"/>
+                                        <Run Text=")"/>
+                                    </TextBlock>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- Row 2: Price & Action (Right Column - Asymmetric) -->
+                            <StackPanel Grid.Row="2" Grid.Column="1" VerticalAlignment="Bottom" HorizontalAlignment="Right">
+                                <TextBlock Text="STARTING AT" 
+                                           Foreground="#666" 
+                                           FontSize="10" 
+                                           FontFamily="Courier New" 
+                                           HorizontalAlignment="Right"/>
+                                <TextBlock Text="{Binding Price}" 
+                                           Foreground="{Binding ColorTint}" 
+                                           FontSize="28" 
+                                           FontFamily="Georgia" 
+                                           HorizontalAlignment="Right"
+                                           Margin="0,0,0,12"/>
+                                
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Favorite Button -->
+                                    <Button x:Name="FavoriteButton"
+                                            Background="Transparent" 
+                                            BorderThickness="0"
+                                            Padding="12"
+                                            VerticalAlignment="Center"
+                                            Click="FavoriteButton_Click">
+                                        <VisualStateManager.VisualStateGroups>
+                                            <VisualStateGroup x:Name="CommonStates">
+                                                <VisualState x:Name="Normal" />
+                                                <VisualState x:Name="PointerOver" />
+                                                <VisualState x:Name="Pressed">
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetName="FavoriteIcon"
+                                                                         Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                                                         To="1.4" Duration="0:0:0.1" AutoReverse="True">
+                                                            <DoubleAnimation.EasingFunction>
+                                                                <CubicEase EasingMode="EaseOut"/>
+                                                            </DoubleAnimation.EasingFunction>
+                                                        </DoubleAnimation>
+                                                        <DoubleAnimation Storyboard.TargetName="FavoriteIcon"
+                                                                         Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                                         To="1.4" Duration="0:0:0.1" AutoReverse="True">
+                                                            <DoubleAnimation.EasingFunction>
+                                                                <CubicEase EasingMode="EaseOut"/>
+                                                            </DoubleAnimation.EasingFunction>
+                                                        </DoubleAnimation>
+                                                    </Storyboard>
+                                                </VisualState>
+                                            </VisualStateGroup>
+                                        </VisualStateManager.VisualStateGroups>
+                                        <TextBlock x:Name="FavoriteIcon"
+                                                   Text="{Binding IsFavorite, Converter={StaticResource FavoriteIconConverter}}"
+                                                   FontSize="24"
+                                                   FontFamily="Segoe UI Symbol"
+                                                   RenderTransformOrigin="0.5,0.5">
+                                            <TextBlock.RenderTransform>
+                                                <ScaleTransform />
+                                            </TextBlock.RenderTransform>
+                                        </TextBlock>
+                                    </Button>
+
+                                    <!-- Ghost Button -->
+                                    <Button Grid.Column="1"
+                                            Background="Transparent" 
+                                            BorderBrush="White" 
+                                            BorderThickness="1" 
+                                            CornerRadius="0" 
+                                            Padding="24,12"
+                                            Click="ExploreButton_Click">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <TextBlock Text="EXPLORE" Foreground="White" FontSize="12" FontWeight="Bold" CharacterSpacing="200"/>
+                                            <TextBlock Text="→" Foreground="White"/>
+                                        </StackPanel>
+                                    </Button>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </DataTemplate>
+            </FlipView.ItemTemplate>
+        </FlipView>
+
+        <!-- Minimalist Top Navigation -->
+        <Grid VerticalAlignment="Top" Height="80" Padding="24,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Brand (Monospace) -->
+            <TextBlock Text="TERRA NOVA" 
+                       Foreground="AliceBlue" 
+                       FontSize="16" 
+                       FontFamily="Courier New"
+                       FontWeight="Bold"
+                       CharacterSpacing="200"
+                       VerticalAlignment="Center"/>
+
+            <!-- Search Box -->
+            <Grid Grid.Column="1" Margin="40,0" VerticalAlignment="Center">
+                <TextBox Text="{Binding SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         PlaceholderText="Search destinations..."
+                         Background="Transparent"
+                         BorderThickness="0,0,0,1"
+                         BorderBrush="#44FFFFFF"
+                         Foreground="White"
+                         FontSize="14"
+                         FontFamily="Segoe UI"
+                         Padding="28,8,8,8"/>
+                <TextBlock Text="⌕" 
+                           Foreground="White" 
+                           FontSize="16" 
+                           Margin="0,0,8,0"
+                           IsHitTestVisible="False"
+                           VerticalAlignment="Center"/>
+            </Grid>
+
+            <!-- Profile (Minimal) -->
+            <Border Grid.Column="2" 
+                    Width="36" 
+                    Height="36" 
+                    CornerRadius="18"
+                    BorderBrush="#44FFFFFF"
+                    BorderThickness="1">
+                <Border.Background>
+                    <ImageBrush ImageSource="https://i.pravatar.cc/150?img=32" Stretch="UniformToFill"/>
+                </Border.Background>
+            </Border>
+        </Grid>
+
+        <!-- Page Indicators -->
+        <PipsPager NumberOfPages="{Binding FilteredTravelItems.Count}"
+                   SelectedPageIndex="{Binding ElementName=MainFlipView, Path=SelectedIndex, Mode=TwoWay}"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Bottom"
+                   Margin="0,0,0,30"/>
+    </Grid>
+</Page>

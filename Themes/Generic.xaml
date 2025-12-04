@@ -1,0 +1,37 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:TerraNova.Presentation">
+
+    <Style TargetType="local:DropCapTextBlock" >
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="local:DropCapTextBlock">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock x:Name="DropCapLetter"
+                                   Grid.RowSpan="2"
+                                   Style="{TemplateBinding DropCapStyle}"
+                                   VerticalAlignment="Top"
+                                   Margin="0,0,12,-10"/>
+
+                        <TextBlock x:Name="RestOfText"
+                                   Grid.Column="1"
+                                   Grid.RowSpan="2"
+                                   TextWrapping="Wrap"
+                                   VerticalAlignment="Top"
+                                   LineHeight="{TemplateBinding LineHeight}"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>
